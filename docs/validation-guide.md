@@ -285,7 +285,7 @@ adb shell dumpsys package com.kjyeop.quickappdrawer | findstr QUERY_ALL_PACKAGES
 
 합격 기준:
 
-- `BOOT_COMPLETED` 이후 ongoing notification이 다시 표시된다.
+- `LOCKED_BOOT_COMPLETED` 또는 `BOOT_COMPLETED` 이후 ongoing notification이 다시 표시된다.
 - Android 13에서 알림 권한이 없으면 조용히 실패하고 crash가 없다.
 - 알림 탭 시 앱 목록 화면이 열린다.
 
@@ -302,6 +302,11 @@ adb logcat | findstr com.kjyeop.quickappdrawer
 ```
 
 현재 앱은 전체 앱 목록을 로그로 남기지 않으므로 로그 출력이 적을 수 있다.
+부팅 receiver 처리 여부만 볼 때는 다음 태그를 필터링한다.
+
+```powershell
+adb logcat | findstr QuickAppDrawerBoot
+```
 
 ## 7. 현장 검증
 

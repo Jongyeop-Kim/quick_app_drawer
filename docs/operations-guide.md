@@ -149,7 +149,7 @@ Android 13:
 
 ## 7. 재부팅 후 운영
 
-앱은 `BOOT_COMPLETED` broadcast를 받아 알림을 다시 등록한다.
+앱은 `LOCKED_BOOT_COMPLETED` 또는 `BOOT_COMPLETED` broadcast를 받아 알림을 다시 등록한다. APK 업데이트 직후에는 `MY_PACKAGE_REPLACED`를 받아 알림을 다시 등록한다.
 
 운영 확인 절차:
 
@@ -328,6 +328,12 @@ ADB로 receiver 선언 확인:
 
 ```powershell
 adb shell dumpsys package com.kjyeop.quickappdrawer | findstr BOOT_COMPLETED
+```
+
+부팅/업데이트 broadcast 처리 로그 확인:
+
+```powershell
+adb logcat | findstr QuickAppDrawerBoot
 ```
 
 ## 12. 로그 수집
