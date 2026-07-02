@@ -54,7 +54,7 @@ GRADLE_USER_HOME=D:\packages\gradle
 로컬 빌드 명령:
 
 ```powershell
-& 'D:\packages\gradle\wrapper\dists\gradle-8.14-all\c2qonpi39x1mddn7hk5gh9iqj\gradle-8.14\bin\gradle.bat' test assembleDebug lintDebug
+.\gradlew.bat test assembleDebug lintDebug
 ```
 
 운영 배포 전 확인:

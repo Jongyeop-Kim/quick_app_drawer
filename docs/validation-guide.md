@@ -83,10 +83,10 @@ C:\Program Files\Android\Android Studio\jbr
 D:\packages\gradle
 ```
 
-환경변수 확인 후 빌드와 검증을 실행한다.
+환경변수 확인 후 프로젝트에 포함된 Gradle wrapper로 빌드와 검증을 실행한다.
 
 ```powershell
-& 'D:\packages\gradle\wrapper\dists\gradle-8.14-all\c2qonpi39x1mddn7hk5gh9iqj\gradle-8.14\bin\gradle.bat' test assembleDebug lintDebug
+.\gradlew.bat test assembleDebug lintDebug
 ```
 
 합격 기준:

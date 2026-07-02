@@ -30,6 +30,8 @@ Verify the system environment variables:
 [Environment]::GetEnvironmentVariable('GRADLE_USER_HOME','Machine')
 ```
 
+Use the Gradle wrapper included in this repository:
+
 ```powershell
-& 'D:\packages\gradle\wrapper\dists\gradle-8.14-all\c2qonpi39x1mddn7hk5gh9iqj\gradle-8.14\bin\gradle.bat' test assembleDebug lintDebug
+.\gradlew.bat test assembleDebug lintDebug
 ```
