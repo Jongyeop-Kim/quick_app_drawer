@@ -1,0 +1,7 @@
+<resources>
+    <string name="app_name">Quick App Drawer</string>
+    <string name="notification_channel_name">Quick App Drawer shortcut</string>
+    <string name="notification_channel_description">Persistent shortcut for opening the app list.</string>
+    <string name="notification_title">Quick App Drawer</string>
+    <string name="notification_content">탭하여 앱 목록 열기</string>
+</resources>
