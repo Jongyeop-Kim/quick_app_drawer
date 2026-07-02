@@ -23,6 +23,7 @@
 - 최소 SDK: 29
 - Target SDK: 33
 - Debug APK: `app/build/outputs/apk/debug/app-debug.apk`
+- Release APK: `app/build/outputs/apk/release/app-release.apk`
 
 주요 소스:
 
@@ -102,6 +103,19 @@ D:\packages\gradle
 - `test assembleDebug lintDebug`: 성공
 - lint issue: 0
 - APK 크기: 약 54.6MB
+
+운영 배포용 release 검증은 release keystore 설정 후 실행한다.
+
+```powershell
+.\gradlew.bat test lintRelease assembleRelease
+```
+
+합격 기준:
+
+- `BUILD SUCCESSFUL`이 출력된다.
+- 단위 테스트가 통과한다.
+- `lintRelease`가 통과한다.
+- `app/build/outputs/apk/release/app-release.apk`가 생성된다.
 
 ## 5. 설치 및 초기화
 

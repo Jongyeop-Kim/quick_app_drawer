@@ -51,11 +51,30 @@ GRADLE_USER_HOME=D:\packages\gradle
 [Environment]::GetEnvironmentVariable('GRADLE_USER_HOME','Machine')
 ```
 
-로컬 빌드 명령:
+로컬 debug 빌드 명령:
 
 ```powershell
 .\gradlew.bat test assembleDebug lintDebug
 ```
+
+운영 배포용 release APK를 만들려면 프로젝트 루트에 `keystore.properties`를 만들고 release keystore 정보를 설정한다. `keystore.properties`와 keystore 파일은 git에 포함하지 않는다.
+
+```properties
+storeFile=release-keystore.jks
+storePassword=...
+keyAlias=quick-app-drawer
+keyPassword=...
+```
+
+로컬 release 빌드 명령:
+
+```powershell
+.\gradlew.bat test lintRelease assembleRelease
+```
+
+Release APK:
+
+- `app/build/outputs/apk/release/app-release.apk`
 
 운영 배포 전 확인:
 
@@ -169,7 +188,14 @@ Android 13:
 ADB 업데이트:
 
 ```powershell
-adb install -r app\build\outputs\apk\debug\app-debug.apk
+adb install -r app\build\outputs\apk\release\app-release.apk
+```
+
+기존에 debug APK를 설치한 단말은 서명이 달라 그대로 업데이트할 수 없다. 이 경우 한 번 제거한 뒤 release APK를 설치한다.
+
+```powershell
+adb uninstall com.kjyeop.quickappdrawer
+adb install app\build\outputs\apk\release\app-release.apk
 ```
 
 업데이트 후 확인:

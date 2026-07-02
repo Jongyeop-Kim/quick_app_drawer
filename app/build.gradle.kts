@@ -1,7 +1,22 @@
+import java.util.Properties
+
 plugins {
     id("com.android.application")
     id("org.jetbrains.kotlin.plugin.compose")
 }
+
+val releaseKeystorePropertiesFile = rootProject.file("keystore.properties")
+val releaseKeystoreProperties = Properties().apply {
+    if (releaseKeystorePropertiesFile.isFile) {
+        releaseKeystorePropertiesFile.inputStream().use(::load)
+    }
+}
+val releaseSigningPropertyNames = listOf("storeFile", "storePassword", "keyAlias", "keyPassword")
+val releaseSigningProperties = releaseSigningPropertyNames.associateWith { name ->
+    releaseKeystoreProperties.getProperty(name)?.trim()?.takeIf { it.isNotEmpty() }
+        ?: providers.gradleProperty(name).orNull?.trim()?.takeIf { it.isNotEmpty() }
+}
+val hasReleaseSigningProperties = releaseSigningPropertyNames.all { releaseSigningProperties[it] != null }
 
 android {
     namespace = "com.kjyeop.quickappdrawer"
@@ -17,16 +32,6 @@ android {
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
 
-    buildTypes {
-        release {
-            isMinifyEnabled = false
-            proguardFiles(
-                getDefaultProguardFile("proguard-android-optimize.txt"),
-                "proguard-rules.pro"
-            )
-        }
-    }
-
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17
         targetCompatibility = JavaVersion.VERSION_17
@@ -38,6 +43,25 @@ android {
             storePassword = "android"
             keyAlias = "androiddebugkey"
             keyPassword = "android"
+        }
+        create("release") {
+            if (hasReleaseSigningProperties) {
+                storeFile = rootProject.file(releaseSigningProperties.getValue("storeFile")!!)
+                storePassword = releaseSigningProperties.getValue("storePassword")
+                keyAlias = releaseSigningProperties.getValue("keyAlias")
+                keyPassword = releaseSigningProperties.getValue("keyPassword")
+            }
+        }
+    }
+
+    buildTypes {
+        release {
+            signingConfig = signingConfigs.getByName("release")
+            isMinifyEnabled = false
+            proguardFiles(
+                getDefaultProguardFile("proguard-android-optimize.txt"),
+                "proguard-rules.pro"
+            )
         }
     }
 
@@ -63,4 +87,30 @@ dependencies {
     debugImplementation("androidx.compose.ui:ui-tooling")
 
     testImplementation("junit:junit:4.13.2")
+}
+
+val validateReleaseSigning = tasks.register("validateReleaseSigning") {
+    group = "verification"
+    description = "Validates release signing configuration before creating release artifacts."
+
+    doLast {
+        val missingProperties = releaseSigningPropertyNames.filter { releaseSigningProperties[it] == null }
+        if (missingProperties.isNotEmpty()) {
+            throw GradleException(
+                "Missing release signing properties: ${missingProperties.joinToString(", ")}. " +
+                    "Create keystore.properties from keystore.properties.example."
+            )
+        }
+
+        val configuredStoreFile = rootProject.file(releaseSigningProperties.getValue("storeFile")!!)
+        if (!configuredStoreFile.isFile) {
+            throw GradleException("Release keystore file does not exist: ${configuredStoreFile.absolutePath}")
+        }
+    }
+}
+
+tasks.configureEach {
+    if (name in setOf("assembleRelease", "bundleRelease", "installRelease", "packageRelease")) {
+        dependsOn(validateReleaseSigning)
+    }
 }

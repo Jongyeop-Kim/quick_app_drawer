@@ -84,6 +84,27 @@ app/build/outputs/apk/debug/app-debug.apk
 adb install -r app\build\outputs\apk\debug\app-debug.apk
 ```
 
+Release APK를 만들려면 프로젝트 루트에 `keystore.properties`를 만들고 release keystore 정보를 설정합니다. `keystore.properties`와 keystore 파일은 git에 포함하지 않습니다.
+
+```properties
+storeFile=release-keystore.jks
+storePassword=...
+keyAlias=quick-app-drawer
+keyPassword=...
+```
+
+Release 빌드:
+
+```powershell
+.\gradlew.bat test lintRelease assembleRelease
+```
+
+Release APK는 다음 경로에 생성됩니다.
+
+```text
+app/build/outputs/apk/release/app-release.apk
+```
+
 ## 문서
 
 - [제품 기획서](docs/android-quick-app-drawer-prd.md)

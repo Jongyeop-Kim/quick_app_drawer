@@ -3,5 +3,8 @@
 build/
 app/build/
 local.properties
+keystore.properties
 *.iml
 debug.keystore
+*.jks
+*.keystore
